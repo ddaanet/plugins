@@ -374,6 +374,21 @@
       },
       "repository": "https://github.com/ddaanet/handoff",
       "license": "MIT"
+    },
+    {
+      "name": "plugin-rig",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/ddaanet/claude-plugin-dev.git",
+        "ref": "dist"
+      },
+      "description": "Hooks for Claude Code plugin repositories that vendor the claude-plugin-dev toolkit: the plugin.json version guard and the dogfood hooks.",
+      "version": "0.21.0",
+      "author": {
+        "name": "David Allouche"
+      },
+      "repository": "https://github.com/ddaanet/claude-plugin-dev",
+      "license": "MIT"
     }
   ]
 }

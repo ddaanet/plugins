@@ -58,11 +58,11 @@ Install one language per project, not both. Enable `ddaa-handoff` /
 task frame that survives a `/clear` or `/compact`. Before the reset, the agent
 writes the task in hand to `TASK.md` and the open decisions and remaining
 todos to `TODO.md`, in the project root; `SessionStart` hooks inject them
-back, verbatim, into the next session. Before a `/compact` only `TODO.md` is
-written, since the compaction summary carries the task.
+back, verbatim, into the next session. Both files are written before a
+`/compact` too.
 
 - `/handoff:handoff` — Write the task frame before a `/clear` and rename the session. On "handoff and continue", also clears and submits one fixed prompt that resumes the work; "handoff, commit" commits the two files with the session's work
-- `/handoff:precompact` — Write `TODO.md` before a `/compact`; "compact and continue" runs `/compact` and resumes afterwards
+- `/handoff:precompact` — Write the task frame before a `/compact`; "compact and continue" runs `/compact` and resumes afterwards
 - `/handoff:autoname` — Rename the session from the conversation, nothing else
 - `/handoff:pending` — List the open decisions and remaining todos from the task frame injected at session start, with no tool calls
 
@@ -87,6 +87,8 @@ codex plugin add handoff@ddaanet
 ```
 
 Codex asks you to review the plugin's hook in `/hooks` before it runs it.
+Skills are typed `$handoff:handoff` there, you type the `/clear` or `/compact`
+yourself, and the plugin needs `python3`.
 
 ## gitmoji
 

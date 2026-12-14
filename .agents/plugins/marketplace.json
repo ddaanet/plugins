@@ -1,0 +1,14 @@
+{
+  "name": "ddaanet",
+  "plugins": [
+    {
+      "name": "handoff",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/ddaanet/handoff.git",
+        "path": "codex-plugin",
+        "ref": "dist"
+      }
+    }
+  ]
+}

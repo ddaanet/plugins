@@ -31,7 +31,7 @@ conversation.
 
 `handoff` / `passation` live in their own plugins so each project decides
 separately. They are most useful in hybrid projects where Claude Code
-cooperates with claude.ai. For code-only work, the `autodrive-handoff`
+cooperates with claude.ai. For code-only work, the `handoff`
 plugin — a local task snapshot rather than a full session summary — covers
 the same ground.
 
@@ -50,21 +50,21 @@ Français :
 ```
 
 Install one language per project, not both. Enable `ddaa-handoff` /
-`ddaa-passation` OR the `autodrive-handoff` plugin, not both.
+`ddaa-passation` OR the `handoff` plugin, not both.
 
-## autodrive-handoff
+## handoff
 
-[ddaanet/autodrive-handoff](https://github.com/ddaanet/autodrive-handoff) — a
+[ddaanet/handoff](https://github.com/ddaanet/handoff) — a
 task frame that survives a `/clear` or `/compact`. Before the reset, the agent
 writes the task in hand to `TASK.md` and the open decisions and remaining
 todos to `TODO.md`, in the project root; `SessionStart` hooks inject them
 back, verbatim, into the next session. Before a `/compact` only `TODO.md` is
 written, since the compaction summary carries the task.
 
-- `/autodrive-handoff:handoff` — Write the task frame before a `/clear` and rename the session. On "handoff and continue", also clears and submits one fixed prompt that resumes the work; "handoff, commit" commits the two files with the session's work
-- `/autodrive-handoff:precompact` — Write `TODO.md` before a `/compact`; "compact and continue" runs `/compact` and resumes afterwards
-- `/autodrive-handoff:autoname` — Rename the session from the conversation, nothing else
-- `/autodrive-handoff:pending` — List the open decisions and remaining todos from the task frame injected at session start, with no tool calls
+- `/handoff:handoff` — Write the task frame before a `/clear` and rename the session. On "handoff and continue", also clears and submits one fixed prompt that resumes the work; "handoff, commit" commits the two files with the session's work
+- `/handoff:precompact` — Write `TODO.md` before a `/compact`; "compact and continue" runs `/compact` and resumes afterwards
+- `/handoff:autoname` — Rename the session from the conversation, nothing else
+- `/handoff:pending` — List the open decisions and remaining todos from the task frame injected at session start, with no tool calls
 
 The `/rename`, `/clear` and `/compact` lines are submitted at turn end by the
 plugin's mod, which runs only what `handoff-checkpoint` wrote to
@@ -73,11 +73,20 @@ next prompt, with the commands to run by hand. Enable one handoff provider per
 project: this plugin or `ddaa-handoff` / `ddaa-passation`.
 
 ```
-/plugin install autodrive-handoff@ddaanet
+/plugin install handoff@ddaanet
 ```
 
 No per-project setup. Needs Claude Code 2.1.287 or newer, and `python3` and
 `jq` on `PATH`.
+
+Under OpenAI Codex CLI:
+
+```
+codex plugin marketplace add ddaanet/plugins
+codex plugin add handoff@ddaanet
+```
+
+Codex asks you to review the plugin's hook in `/hooks` before it runs it.
 
 ## gitmoji
 
@@ -212,7 +221,7 @@ Needs `bash` and `jq`.
 [ddaanet/edify](https://github.com/ddaanet/edify) — skills and agents
 built around a requirements → design → runbook → execution planning
 pipeline. Recall reads the project's `memory/MEMORY.md`, and the session task
-frame is the `autodrive-handoff` plugin's.
+frame is the `handoff` plugin's.
 
 - **Pipeline** — `/requirements` → `/design` → `/runbook` → `/orchestrate`
   (or `/inline` for work that needs no runbook), with `/review` as the

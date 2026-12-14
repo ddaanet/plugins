@@ -12,6 +12,8 @@ A Claude Code plugin **marketplace** — a registry that lets users discover and
 
 Each `plugins[]` entry needs `name` and `source` (GitHub object with `repo`). Optional fields: `description`, `version`, `author`, `repository`, `license`, `keywords`. `strict: false` makes the marketplace entry the full definition (default `true` defers to the plugin's own `plugin.json`).
 
+`.agents/plugins/marketplace.json` is the Codex catalog. Codex reads it instead of the Claude one, so it lists every plugin that should install under Codex. Release tooling does not touch it, and it has no `version` fields.
+
 ## Validation
 
 `claude plugin validate .` (CLI) or `/plugin validate .` (inside Claude Code)

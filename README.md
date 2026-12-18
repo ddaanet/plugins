@@ -218,28 +218,29 @@ before editing a file outside the project directory.
 
 Needs `bash` and `jq`.
 
-## edify
+## drill
 
-[ddaanet/edify](https://github.com/ddaanet/edify) — skills and agents
-built around a requirements → design → runbook → execution planning
-pipeline. Recall reads the project's `memory/MEMORY.md`, and the session task
-frame is the `handoff` plugin's.
+[ddaanet/drill](https://github.com/ddaanet/drill) — working-discipline
+skills for an orchestrating agent, an agent and two scripts. No hooks.
 
-- **Pipeline** — `/requirements` → `/design` → `/runbook` → `/orchestrate`
-  (or `/inline` for work that needs no runbook), with `/review` as the
-  in-progress quality gate.
-- **Standalone** — `/proof`, `/deliverable-review`, `/ground`, `/recall`,
-  and `/formalize` (Python only: icontract contracts checked with CrossHair).
+- `/drill:release` — release `dev` onto `main` through the review cascade
+- `/drill:review` — the per-commit review loop: review each commit as it lands, triage, fix
+- `/drill:dispatch` — rules for dispatching subagents: boundaries, model tiering, self-contained prompts, collecting replies
+- `/drill:ground` — ground a methodology in external research before asserting it
+- `/drill:markdown` — fix structural defects in agent-written markdown
+- `/drill:token-counting` — count file tokens with the Anthropic API
+- `brainstorm-name` agent — brainstorms names in a clean context
 
-The repo also ships `edify-cli`, a Python CLI for session data, token
-counting, markdown postprocessing and contract checking.
+The plugin's `bin/` puts two standard-library Python scripts on `PATH`:
+`drill-markdown` reads markdown paths on stdin and rewrites each file in
+place, and `drill-count-tokens` calls the Anthropic `count_tokens` endpoint.
 
 ```
-/plugin install edify@ddaanet
+/plugin install drill@ddaanet
 ```
 
-Needs `uv` on `PATH`: a SessionStart hook provisions a venv with the
-version-matched `edify-cli`.
+Needs Python 3.9 or later for the scripts; `drill-count-tokens` reads
+`ANTHROPIC_API_KEY`.
 
 ## craft
 

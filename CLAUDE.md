@@ -43,7 +43,7 @@ Each `plugins[]` entry needs `name` and `source` (GitHub object with `repo`). Op
 | Plugin | Repo | Local path |
 |--------|------|------------|
 | `ddaa` | `ddaanet/skills` | `../skills` |
-| `edify` | `ddaanet/edify-plugin` | `../claudeutils` |
+| `drill` | `ddaanet/drill` | `../drill` |
 
 ## Update Model
 

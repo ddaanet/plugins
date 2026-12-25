@@ -328,6 +328,34 @@ A `SessionStart` hook builds the CLI's virtualenv inside the plugin with
 mirror, and `sync` needs a GitHub token (`$GITHUB_TOKEN`, else
 `gh auth token`).
 
+## edify
+
+[ddaanet/edify](https://github.com/ddaanet/edify) — a harness for Claude Code,
+installed as one plugin. It has no code of its own: it depends on the plugins
+below, each of which keeps its own versions and can be installed alone.
+
+- Session continuity: `handoff`
+- Versioned, shared memory: `gitlore`, and `ghmem` to import history from GitHub
+- Writing: `craft`
+- Scripting: `shell-scripting`
+- Enforcement: `prohibitions`, `sandbox-lies`, `onekeys`, `drill`, `plugin-craft`
+
+```
+/plugin install edify@ddaanet
+```
+
+Each member's prerequisites apply; see its section above. gitlore is then set up
+per repository with `/gitlore:install`. Enable `edify` OR `ddaa-handoff` /
+`ddaa-passation`, not both, since it brings `handoff`.
+
+Coming from `edify` 0.5 or earlier: its skills are now in `drill`, and updating
+`edify` installs the whole set above, hooks included. To keep only the skills:
+
+```
+claude plugin uninstall edify@ddaanet --prune
+claude plugin install drill@ddaanet
+```
+
 ## License
 
 MIT

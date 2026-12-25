@@ -367,6 +367,22 @@
       },
       "repository": "https://github.com/ddaanet/claude-plugin-dev",
       "license": "MIT"
+    },
+    {
+      "name": "edify",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/ddaanet/edify.git",
+        "ref": "dist"
+      },
+      "description": "A Claude Code harness: session continuity, versioned shared memory, writing and scripting guidance, and hooks and skills that enforce what was learned",
+      "version": "0.7.0",
+      "author": {
+        "name": "David Allouche",
+        "email": "david@ddaa.net"
+      },
+      "repository": "https://github.com/ddaanet/edify",
+      "license": "MIT"
     }
   ]
 }

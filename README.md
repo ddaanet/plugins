@@ -356,6 +356,50 @@ claude plugin uninstall edify@ddaanet --prune
 claude plugin install drill@ddaanet
 ```
 
+## cc-statusline
+
+[ddaanet/cc-statusline](https://github.com/ddaanet/cc-statusline) — a status
+line in bash, two to three lines long, and a mod for the agent panel. Line 1 shows
+model, effort, directory, git branch, cost and context usage; line 2 the
+account mode or plan rate limits; an optional last line a per-call token
+sparkline or per-turn stats.
+
+The plugin ships only the mod, because a plugin cannot set `statusLine`. The
+mod draws one row per subagent (status, agent type and name, model and effort,
+context usage) and records the Fable weekly limit for line 1 to show.
+
+```
+/plugin install cc-statusline@ddaanet
+```
+
+The status line itself needs a clone of the repository: run `just install` in
+it, which symlinks `~/.claude/statusline-command.sh` to the checkout and prints
+the `statusLine` block to add to `~/.claude/settings.json`. Needs bash 3.2 or
+newer, `jq` and `git`.
+
+## plugin-rig
+
+[ddaanet/claude-plugin-dev](https://github.com/ddaanet/claude-plugin-dev) — the
+hooks for plugin repositories that vendor the `claude-plugin-dev` toolkit
+(`just release`, and a `claude` shim that loads the plugin from a synced copy
+in `dist/plugin/`).
+
+- A `PreToolUse` hook refuses agent edits to the `version` field of
+  `.claude-plugin/plugin.json`, which the release recipe owns.
+- A `PreToolUse` hook refuses agent edits inside `dist/plugin/` and names the
+  source file to edit.
+- A `SessionStart` hook warns when the session does not load that copy.
+
+Install it at project scope, from the plugin repository that vendors the
+toolkit: the warning appears in any plugin repository without the copy.
+
+```
+claude plugin install plugin-rig@ddaanet --scope project
+```
+
+The hooks need `bash` and `jq`. Vendoring the toolkit is a separate step,
+described in its README.
+
 ## License
 
 MIT

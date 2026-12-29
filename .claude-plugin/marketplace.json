@@ -19,7 +19,7 @@
         "path": "plugins/ddaa"
       },
       "description": "Personal toolbox — skills for briefing, preflight validation, structured proofreading, bilingual skill creation, and bookkeeping integration.",
-      "version": "0.6.1",
+      "version": "0.6.2",
       "author": {
         "name": "David Allouche"
       },
@@ -42,7 +42,7 @@
         "path": "plugins/ddaa-fr"
       },
       "description": "Boîte à outils personnelle — skills de briefing, validation pré-release, relecture structurée, et saisie comptable en français.",
-      "version": "0.6.1",
+      "version": "0.6.2",
       "author": {
         "name": "David Allouche"
       },
@@ -64,8 +64,8 @@
         "url": "https://github.com/ddaanet/skills.git",
         "path": "plugins/ddaa-handoff"
       },
-      "description": "Resume-summary handoff (EN) — end-of-session summary to continue work in a new chat, delivered to Notion when available. Enable this OR the autodrive-handoff plugin (local task snapshot), not both.",
-      "version": "0.6.1",
+      "description": "Resume-summary handoff (EN) — end-of-session summary to continue work in a new chat, delivered to Notion when available. Enable this OR the handoff plugin (local task snapshot), not both.",
+      "version": "0.6.2",
       "author": {
         "name": "David Allouche"
       },
@@ -86,8 +86,8 @@
         "url": "https://github.com/ddaanet/skills.git",
         "path": "plugins/ddaa-passation"
       },
-      "description": "Passation résumé de session (FR) — résumé de fin de session pour continuer dans un nouveau chat, livré sur Notion quand c'est disponible. Activer celui-ci OU le plugin autodrive-handoff (instantané local de la tâche), pas les deux.",
-      "version": "0.6.1",
+      "description": "Passation résumé de session (FR) — résumé de fin de session pour continuer dans un nouveau chat, livré sur Notion quand c'est disponible. Activer celui-ci OU le plugin handoff (instantané local de la tâche), pas les deux.",
+      "version": "0.6.2",
       "author": {
         "name": "David Allouche"
       },

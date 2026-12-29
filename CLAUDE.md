@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What This Is
 
-A Claude Code plugin **marketplace** — a registry that lets users discover and install plugins via `/plugin marketplace add ddaanet/claude-plugins`. Contains no runtime code; only metadata pointing to external plugin repos.
+A Claude Code plugin **marketplace** — a registry that lets users discover and install plugins via `/plugin marketplace add ddaanet/plugins`. Contains no runtime code; only metadata pointing to external plugin repos.
 
 ## Key File
 

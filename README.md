@@ -1,4 +1,4 @@
-# claude-plugins
+# plugins
 
 Claude Code plugin marketplace by [ddaanet](https://github.com/ddaanet).
 
@@ -8,7 +8,7 @@ Add the marketplace once, then install plugins individually — each section
 below gives the command and any extra setup.
 
 ```
-/plugin marketplace add ddaanet/claude-plugins
+/plugin marketplace add ddaanet/plugins
 ```
 
 Third-party marketplaces do not auto-update: run `/plugin marketplace update`

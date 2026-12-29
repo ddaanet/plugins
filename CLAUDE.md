@@ -22,7 +22,7 @@ Each `plugins[]` entry needs `name` and `source` (GitHub object with `repo`). Op
 
 - Git remote is named `origin`.
 - Push: `git push origin main`
-- Commit messages use emoji prefixes (e.g. `🎉`, `📝`, `🏷️`).
+- Start each commit message with a conventional-commit prefix (`feat:`, `fix:`, `docs:`, `release:` ...) and no emoji; the gitmoji hook adds the emoji.
 - Keep `README.md` and `marketplace.json` in sync — any plugin listed in one must appear in the other.
 
 ## Common Operations
